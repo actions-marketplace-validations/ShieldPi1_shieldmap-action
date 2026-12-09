@@ -10,14 +10,15 @@ files the Hub's scanners report. It is not a scanner for the whole dependency tr
 package ShieldMap does not track is read and passed over.
 
 ```yaml
-- uses: actions/checkout@v4
+- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 - name: ShieldMap dependency check
   uses: ShieldPi1/shieldmap-action@<full commit SHA>
   with:
     fail-severity: high
 ```
 
-Pin the action by full commit SHA, not by a branch or tag that can move. The action runs
+Pin the action, and every other action in the job, by full commit SHA, not by a branch
+or tag that can move. The action runs
 from this repository, not from the checkout under test, so a pull request cannot change
 the check that judges it. A pull request can still edit the workflow file itself;
 guarding that is the repository's job (branch protection, code owners).
