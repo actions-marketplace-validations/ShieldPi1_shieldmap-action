@@ -1,0 +1,33 @@
+name: 'ShieldMap Dependency Check'
+description: 'Fail the build when a lockfile names an AI or agent package ShieldMap lists as malicious or as affected by an advisory'
+branding:
+  icon: 'shield'
+  color: 'green'
+inputs:
+  path:
+    description: 'Folder to search for lockfiles and SBOMs, or one file to check'
+    default: '.'
+  files:
+    description: 'Files to check, one per line, as paths from path. Empty checks every lockfile and SBOM found under path'
+    default: ''
+  fail-severity:
+    description: 'Lowest severity that fails the check: critical, high, medium, low'
+    default: 'high'
+  output:
+    description: 'File inside the workspace to write the result to as JSON. Empty writes no file'
+    default: ''
+  data-url:
+    description: 'Where the lists are downloaded from. Change it only to read a copy you host'
+    default: 'https://www.shieldpi.io/map/data/check/v1.json'
+outputs:
+  passed:
+    description: 'true when every file was read and no result reached fail-severity'
+  read:
+    description: 'Number of distinct package releases read from the files'
+  affected:
+    description: 'Number of them ShieldMap lists as affected or malicious'
+  malicious:
+    description: 'Number of them ShieldMap lists as malicious'
+runs:
+  using: 'node24'
+  main: 'dist/index.cjs'
